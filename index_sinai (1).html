@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head><script>(function(w,i,g){w[g]=w[g]||[];if(typeof w[g].push=='function')w[g].push(i)})
+(window,'GTM-K3QN3TWK','google_tags_first_party');</script><script>(function(w,d,s,l){w[l]=w[l]||[];(function(){w[l].push(arguments);})('set', 'developer_id.dY2E1Nz', true);
+		var f=d.getElementsByTagName(s)[0],
+		j=d.createElement(s);j.async=true;j.src='/gk7x/';
+		f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer');</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad de Apoyo Pedagógico SINAI - Portal Oficial</title>
+    <!-- Tailwind CSS para diseño moderno y adaptivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sinaiBlue: '#0055A5',
+                        sinaiYellow: '#FDB813',
+                        sinaiPink: '#E4007F',
+                        sinaiDark: '#2C3E50',
+                        sinaiLight: '#F8FAFC'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts para excelente legibilidad -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome para íconos interactivos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-sinaiLight text-sinaiDark flex flex-col min-h-screen relative">
+
+    <!-- BOTÓN PARA VOLVER A LA PARTE SUPERIOR (Requerido en índice) -->
+    <button id="btnScrollTop" onclick="scrollToTop()" class="fixed bottom-6 right-6 z-50 bg-sinaiPink text-white p-3 rounded-full shadow-lg hover:bg-sinaiBlue transition-all duration-300 opacity-0 invisible" aria-label="Volver arriba">
+        <i class="fas fa-chevron-up text-lg"></i>
+    </button>
+
+    <!-- CABECERA O HEADER (Optimizado, sin espacio innecesario) -->
+    <header class="bg-white shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo y Nombre de la Institución -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-14 h-14 bg-sinaiYellow rounded-full p-1 flex items-center justify-center shadow-inner">
+                        <!-- Representación del Logo de SINAI (Niños sobre un libro) -->
+                        <i class="fas fa-user-friends text-sinaiBlue text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-sm font-bold text-sinaiPink tracking-wider block uppercase">Unidad de Apoyo Pedagógico</span>
+                        <h1 class="text-xl font-extrabold text-sinaiBlue tracking-tight leading-none">SINAI</h1>
+                    </div>
+                </div>
+
+                <!-- Buscador Discreto y Completo (Requerido en índice) -->
+                <div class="hidden md:flex items-center relative w-64 mx-4">
+                    <input type="text" id="searchInput" onkeyup="searchContent()" placeholder="Buscar en la página..." class="w-full bg-slate-100 text-sm pl-10 pr-4 py-2 rounded-full border border-transparent focus:border-sinaiBlue focus:bg-white focus:ring-1 focus:ring-sinaiBlue outline-none transition-all">
+                    <i class="fas fa-search text-slate-400 absolute left-3.5 text-xs"></i>
+                </div>
+
+                <!-- Menú de Navegación Escritorio (Grupos etiquetados e intuitivos) -->
+                <nav class="hidden lg:flex space-x-1">
+                    <a href="#inicio" class="px-3 py-2 rounded-md text-sm font-semibold text-sinaiBlue hover:bg-slate-100 transition-colors">Inicio</a>
+                    <a href="#institucional" class="px-3 py-2 rounded-md text-sm font-semibold text-sinaiDark hover:text-sinaiBlue hover:bg-slate-100 transition-colors">Institucional</a>
+                    <a href="#docentes" class="px-3 py-2 rounded-md text-sm font-semibold text-sinaiDark hover:text-sinaiBlue hover:bg-slate-100 transition-colors">Docentes</a>
+                    <a href="#programas" class="px-3 py-2 rounded-md text-sm font-semibold text-sinaiDark hover:text-sinaiBlue hover:bg-slate-100 transition-colors">Programas</a>
+                    <a href="#noticias" class="px-3 py-2 rounded-md text-sm font-semibold text-sinaiDark hover:text-sinaiBlue hover:bg-slate-100 transition-colors">Noticias y Eventos</a>
+                    <a href="#contacto" class="ml-4 bg-sinaiBlue hover:bg-sinaiPink text-white px-4 py-2 rounded-full text-sm font-bold shadow-md transition-all duration-300">PQRS / Contacto</a>
+                </nav>
+
+                <!-- Botón de Menú Móvil -->
+                <div class="lg:hidden flex items-center space-x-2">
+                    <!-- Buscador móvil toggle -->
+                    <button onclick="toggleMobileSearch()" class="p-2 text-slate-500 hover:text-sinaiBlue focus:outline-none">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <!-- Hamburger button -->
+                    <button id="btnMobileMenu" onclick="toggleMobileMenu()" class="text-sinaiBlue hover:text-sinaiPink focus:outline-none p-2 rounded" aria-label="Menú principal">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buscador Móvil (Desplegable) -->
+        <div id="mobileSearchContainer" class="hidden px-4 pb-3 lg:hidden border-t border-slate-100 bg-white">
+            <div class="relative mt-2">
+                <input type="text" id="mobileSearchInput" onkeyup="searchContentMobile()" placeholder="¿Qué deseas buscar hoy?" class="w-full bg-slate-100 text-sm pl-10 pr-4 py-2.5 rounded-lg border border-transparent focus:border-sinaiBlue focus:bg-white outline-none">
+                <i class="fas fa-search text-slate-400 absolute left-3.5 top-3.5 text-xs"></i>
+            </div>
+        </div>
+
+        <!-- Menú de Navegación Móvil -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-100 bg-white shadow-inner">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#inicio" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded-md text-base font-semibold text-sinaiBlue hover:bg-slate-50"><i class="fas fa-home mr-3 text-sinaiYellow"></i>Inicio</a>
+                <a href="#institucional" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded-md text-base font-semibold text-sinaiDark hover:bg-slate-50 hover:text-sinaiBlue"><i class="fas fa-university mr-3 text-sinaiYellow"></i>Institucional</a>
+                <a href="#docentes" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded-md text-base font-semibold text-sinaiDark hover:bg-slate-50 hover:text-sinaiBlue"><i class="fas fa-chalkboard-teacher mr-3 text-sinaiYellow"></i>Docentes</a>
+                <a href="#programas" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded-md text-base font-semibold text-sinaiDark hover:bg-slate-50 hover:text-sinaiBlue"><i class="fas fa-book-reader mr-3 text-sinaiYellow"></i>Programas</a>
+                <a href="#noticias" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded-md text-base font-semibold text-sinaiDark hover:bg-slate-50 hover:text-sinaiBlue"><i class="fas fa-calendar-alt mr-3 text-sinaiYellow"></i>Noticias y Eventos</a>
+                <a href="#contacto" onclick="toggleMobileMenu()" class="block mx-3 my-4 bg-sinaiBlue text-white text-center py-3 rounded-full font-bold shadow-md hover:bg-sinaiPink transition-all"><i class="fas fa-paper-plane mr-2"></i>Contáctanos / PQRS</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- NOTIFICACIÓN DE ACCESIBILIDAD ALERTA -->
+    <div class="bg-blue-50 border-b border-blue-200 py-2 px-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between text-xs sm:text-sm text-blue-800">
+            <div class="flex items-center space-x-2">
+                <span class="flex h-2 w-2 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                </span>
+                <p><strong>Diseño de Accesibilidad Inclusiva:</strong> Adaptado para familias con necesidades educativas especiales y navegación táctil optimizada.</p>
+            </div>
+            <button onclick="this.parentElement.parentElement.remove()" class="text-blue-500 hover:text-blue-900 ml-4"><i class="fas fa-times"></i></button>
+        </div>
+    </div>
+
+    <!-- CUERPO PRINCIPAL O BODY -->
+    <main class="flex-grow">
+
+        <!-- SECCIÓN 1: BIENVENIDA & OBJETIVO GENERAL (PÁGINA DE INICIO) -->
+        <section id="inicio" class="relative bg-gradient-to-r from-blue-50 to-indigo-50 py-12 md:py-20 overflow-hidden searchable">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="lg:grid lg:grid-cols-12 lg:gap-12 items-center">
+                    
+                    <!-- Textos Principales de Inicio -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center space-x-2 bg-white px-3 py-1.5 rounded-full shadow-sm border border-slate-100">
+                            <span class="bg-sinaiPink text-white text-xs font-bold px-2 py-0.5 rounded-full">NUEVO PORTAL</span>
+                            <span class="text-xs text-slate-600 font-semibold">Transformación Digital SINAI 2026</span>
+                        </div>
+                        
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-sinaiBlue leading-tight">
+                            Bienvenidos a la Unidad de Apoyo Pedagógico <span class="text-sinaiPink">SINAI</span>
+                        </h2>
+                        
+                        <!-- Mensaje de la Rectora Diana Isabel González (Requerido en índice) -->
+                        <div class="border-l-4 border-sinaiYellow pl-4 my-4">
+                            <p class="text-base sm:text-lg text-slate-700 italic">
+                                "Nuestra labor está orientada al desarrollo integral de los estudiantes en las dimensiones axiológica, comunicativa y cognitiva, fortaleciendo valores, habilidades y competencias que favorezcan su crecimiento personal y académico con amor, respeto e inclusión."
+                            </p>
+                            <span class="block text-sm font-bold text-sinaiBlue mt-2">— Diana Isabel González, Rectora de SINAI</span>
+                        </div>
+
+                        <!-- Objetivo General del Sitio Web (Requerido en índice) -->
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                            <h4 class="text-xs font-bold text-slate-400 tracking-widest uppercase mb-1">Objetivo de este Portal</h4>
+                            <p class="text-sm text-slate-600">
+                                Facilitar a toda nuestra comunidad educativa (estudiantes, padres de familia, docentes y visitantes) un acceso rápido, transparente y seguro a cronogramas, guías terapéuticas, circulares y canales directos de correspondencia, superando las barreras del papel físico.
+                            </p>
+                        </div>
+
+                        <!-- Llamadas a la Acción (CTA) (Requerido en índice) -->
+                        <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 pt-2">
+                            <a href="#contacto" class="bg-sinaiBlue text-white text-center px-6 py-3.5 rounded-full font-bold shadow-lg hover:bg-sinaiPink transition-all duration-300 flex items-center justify-center">
+                                <i class="fas fa-paper-plane mr-2"></i>Escríbenos o PQRS
+                            </a>
+                            <a href="#programas" class="bg-white text-sinaiBlue border border-sinaiBlue hover:bg-sinaiBlue hover:text-white text-center px-6 py-3.5 rounded-full font-bold shadow-md transition-all duration-300 flex items-center justify-center">
+                                <i class="fas fa-graduation-cap mr-2"></i>Nuestros Programas
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Imagen Principal y Componentes Visuales Interactivos -->
+                    <div class="mt-12 lg:mt-0 lg:col-span-5 relative flex justify-center">
+                        <div class="relative w-full max-w-md">
+                            <!-- Decoración de fondo -->
+                            <div class="absolute -top-4 -left-4 w-72 h-72 bg-sinaiYellow rounded-full filter blur-xl opacity-35 mix-blend-multiply animate-pulse"></div>
+                            <div class="absolute -bottom-8 -right-4 w-72 h-72 bg-sinaiPink rounded-full filter blur-xl opacity-35 mix-blend-multiply animate-pulse delay-75"></div>
+                            
+                            <!-- Tarjeta de Imagen Principal -->
+                            <div class="relative bg-white p-3 rounded-2xl shadow-xl border border-slate-100 transform hover:scale-105 transition-transform duration-300">
+                                <div class="bg-slate-200 h-64 sm:h-80 rounded-xl overflow-hidden relative flex items-center justify-center">
+                                    <!-- Reemplazar src por la imagen real si se aloja, o icono representativo interactivo -->
+                                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-60"></div>
+                                    <i class="fas fa-school text-7xl text-sinaiBlue opacity-40"></i>
+                                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                                        <p class="text-xs uppercase tracking-widest font-semibold text-sinaiYellow">Nuestras Instalaciones</p>
+                                        <h3 class="text-lg font-bold">Un Espacio Especial de Aprendizaje</h3>
+                                    </div>
+                                </div>
+                                <div class="mt-4 flex items-center justify-between px-2">
+                                    <div class="flex space-x-1.5 text-xs text-slate-500">
+                                        <span><i class="fas fa-map-marker-alt text-sinaiPink mr-1"></i>Calle 3 # 10-13</span>
+                                    </div>
+                                    <span class="text-xs font-semibold bg-green-50 text-green-700 px-2.5 py-1 rounded-full border border-green-100 flex items-center">
+                                        <span class="h-2 w-2 rounded-full bg-green-500 mr-1.5 animate-ping"></span>Abierto
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Botón Flotante para Video Informativo (Requerido en índice) -->
+                            <button onclick="openVideoModal()" class="absolute -bottom-5 -left-5 bg-sinaiYellow hover:bg-sinaiBlue text-sinaiBlue hover:text-white p-4 rounded-2xl shadow-lg flex items-center space-x-2 transition-all duration-300 transform hover:translate-y-[-2px]">
+                                <span class="bg-white text-sinaiPink w-8 h-8 rounded-full flex items-center justify-center"><i class="fas fa-play text-xs ml-0.5"></i></span>
+                                <span class="text-xs font-bold tracking-tight">Ver Video Institucional</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: INSTITUCIONAL (QUIÉNES SOMOS, HISTORIA, MISIÓN, VISIÓN, VALORES) -->
+        <section id="institucional" class="py-16 bg-white searchable">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <span class="text-sinaiPink font-bold text-xs tracking-widest uppercase block">¿Quiénes somos?</span>
+                    <h2 class="text-3xl font-extrabold text-sinaiBlue sm:text-4xl">Nuestra Identidad Institucional</h2>
+                    <p class="text-base text-slate-600">
+                        SINAI es una institución educativa de carácter privado que ofrece formación en los niveles de Preescolar y Básica Primaria, promoviendo además procesos de inclusión escolar para estudiantes con Necesidades Educativas Especiales (N.E.E.).
+                    </p>
+                </div>
+
+                <!-- Bento Grid de Identidad -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Historia -->
+                    <div class="bg-sinaiLight p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-sinaiBlue mb-6">
+                            <i class="fas fa-history text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-sinaiBlue mb-3">Nuestra Historia</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Nacimos bajo la firme convicción de que la educación debe ser universal y adaptada a las singularidades de cada estudiante. A lo largo de los años, nos hemos consolidado como una Unidad de Apoyo Pedagógico líder en educación inclusiva en Popayán. Hoy, enfrentamos con éxito la <strong>Transformación Digital</strong> para erradicar las circulares de papel físicas (responsables de un 64% de brechas de desinformación escolar) y abrir canales oficiales modernos para nuestras familias.
+                        </p>
+                    </div>
+
+                    <!-- Misión -->
+                    <div class="bg-sinaiLight p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center text-sinaiPink mb-6">
+                            <i class="fas fa-bullseye text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-sinaiBlue mb-3">Misión</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Orientar el desarrollo integral de los estudiantes en las dimensiones axiológica, comunicativa y cognitiva, fortaleciendo valores, habilidades y competencias que favorezcan su crecimiento personal y académico. Con especial énfasis en el fortalecimiento de la lectura y el aprendizaje significativo, formulamos proyectos pedagógicos que permiten al estudiante convertirse en gestor de cambio social.
+                        </p>
+                    </div>
+
+                    <!-- Visión -->
+                    <div class="bg-sinaiLight p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center text-sinaiYellow mb-6">
+                            <i class="fas fa-eye text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-sinaiBlue mb-3">Visión (2028)</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Para el año <strong>2028</strong>, la Unidad de Apoyo Pedagógico SINAI impactará significativamente a la comunidad a través de la promoción de estudiantes con amor y respeto por los otros, de manera que los egresados asuman exitosamente los logros planteados en el bachillerato y lleven un mensaje de respeto y trato con equidad a todo tipo de personas.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Pestaña de Valores Institucionales (10 Valores requeridos de las imágenes) -->
+                <div class="mt-16 bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-100">
+                    <div class="flex flex-col md:flex-row items-center justify-between mb-8 pb-4 border-b border-slate-200">
+                        <div>
+                            <h3 class="text-2xl font-bold text-sinaiBlue">Nuestros Valores Institucionales</h3>
+                            <p class="text-sm text-slate-600 mt-1">Pilares de nuestra formación ética y pedagógica</p>
+                        </div>
+                        <span class="mt-3 md:mt-0 text-xs font-bold text-sinaiPink bg-pink-50 border border-pink-100 px-3.5 py-1.5 rounded-full flex items-center">
+                            <i class="fas fa-heart mr-2 animate-bounce"></i>Educación con Amor y Equidad
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                        
+                        <!-- Respeto -->
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 hover:border-sinaiPink transition-colors">
+                            <span class="w-8 h-8 rounded-full bg-pink-50 text-sinaiPink text-xs font-bold flex items-center justify-center mb-3"><i class="fas fa-hands-helping"></i></span>
+                            <h4 class="font-bold text-sm text-sinaiBlue">Respeto</h4>
+                            <p class="text-xs text-slate-500 mt-1">Reconocer y valorar la dignidad y las diferencias individuales.</p>
+                        </div>
+
+                        <!-- Inclusión -->
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 hover:border-sinaiPink transition-colors">
+                            <span class="w-8 h-8 rounded-full bg-blue-50 text-sinaiBlue text-xs font-bold flex items-center justify-center mb-3"><i class="fas fa-universal-access"></i></span>
+                            <h4 class="font-bold text-sm text-sinaiBlue">Inclusión</h4>
+                            <p class="text-xs text-slate-500 mt-1">Garantizar oportunidades de participación y aprendizaje para todos.</p>
+                        </div>
+
+                        <!-- Responsabilidad -->
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 hover:border-sinaiPink transition-colors">
+                            <span class="w-8 h-8 rounded-full bg-amber-50 text-sinaiYellow text-xs font-bold flex items-center justify-center mb-3"><i class="fas fa-user-check"></i></span>
+                            <h4 class="font-bold text-sm text-sinaiBlue">Responsabilidad</h4>
+                            <p class="text-xs text-slate-500 mt-1">Cumplir compromisos y decisiones con madurez y constancia.</p>
+                        </div>
+
+                        <!-- Solidaridad -->
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 hover:border-sinaiPink transition-colors">
+                            <span class="w-8 h-8 rounded-full bg-red-50 text-red-500 text-xs font-bold flex items-center justify-center mb-3"><i class="fas fa-heart"></i></span>
+                            <h4 class="font-bold text-sm text-sinaiBlue">Solidaridad</h4>
+                            <p class="text-xs text-slate-500 mt-1">Promover el apoyo mutuo y la cooperación en toda la comunidad.</p>
+                        </div>
+
+                        <!-- Compromiso -->
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 hover:border-sinaiPink transition-colors">
+                            <span class="w-8 h-8 rounded-full bg-purple-50 text-purple-500 text-xs font-bold flex items-center justify-center mb-3"><i class="fas fa-star"></i></span>
+                            <h4 class="font-bold text-sm text-sinaiBlue">Compromiso</h4>
+                            <p class="text-xs text-slate-500 mt-1">Esfuerzo constante para que los alumnos alcancen su máximo potencial.</p>
+                        </div>
+
+                        <!-- Honestidad -->
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 hover:border-sinaiPink transition-colors">
+                            <span class="w-8 h-8 rounded-full bg-green-50 text-green-500 text-xs font-bold flex items-center justify-center mb-3"><i class="fas fa-shield-alt"></i></span>
+                            <h4 class="font-bold text-sm text-sinaiBlue">Honestidad</h4>
+                            <p class="text-xs text-slate-500 mt-1">Actuar con total sinceridad, transparencia y coherencia ética.</p>
+                        </div>
+
+                        <!-- Empatía -->
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 hover:border-sinaiPink transition-colors">
+                            <span class="w-8 h-8 rounded-full bg-teal-50 text-teal-500 text-xs font-bold flex items-center justify-center mb-3"><i class="fas fa-smile"></i></span>
+                            <h4 class="font-bold text-sm text-sinaiBlue">Empatía</h4>
+                            <p class="text-xs text-slate-500 mt-1">Comprender y valorar las emociones e intereses de los demás.</p>
+                        </div>
+
+                        <!-- Excelencia -->
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 hover:border-sinaiPink transition-colors">
+                            <span class="w-8 h-8 rounded-full bg-orange-50 text-orange-500 text-xs font-bold flex items-center justify-center mb-3"><i class="fas fa-medal"></i></span>
+                            <h4 class="font-bold text-sm text-sinaiBlue">Excelencia</h4>
+                            <p class="text-xs text-slate-500 mt-1">Búsqueda incansable de la calidad, innovación y superación continua.</p>
+                        </div>
+
+                        <!-- Equidad -->
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 hover:border-sinaiPink transition-colors">
+                            <span class="w-8 h-8 rounded-full bg-sky-50 text-sky-500 text-xs font-bold flex items-center justify-center mb-3"><i class="fas fa-balance-scale"></i></span>
+                            <h4 class="font-bold text-sm text-sinaiBlue">Equidad</h4>
+                            <p class="text-xs text-slate-500 mt-1">Brindar oportunidades justas respetando la individualidad de cada niño.</p>
+                        </div>
+
+                        <!-- Amor por el Servicio -->
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 hover:border-sinaiPink transition-colors">
+                            <span class="w-8 h-8 rounded-full bg-rose-50 text-rose-500 text-xs font-bold flex items-center justify-center mb-3"><i class="fas fa-hand-holding-heart"></i></span>
+                            <h4 class="font-bold text-sm text-sinaiBlue">Amor al Servicio</h4>
+                            <p class="text-xs text-slate-500 mt-1">Acompañar y guiar a las familias con calidez y dedicación profesional.</p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: DOCENTES Y PERSONAL EDUCATIVO (Requerido en índice con perfiles y entrevistas) -->
+        <section id="docentes" class="py-16 bg-gradient-to-b from-sinaiLight to-white border-t border-b border-slate-100 searchable">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <span class="text-sinaiPink font-bold text-xs tracking-widest uppercase block">Nuestro Equipo</span>
+                    <h2 class="text-3xl font-extrabold text-sinaiBlue sm:text-4xl">Cuerpo Docente y Directivos</h2>
+                    <p class="text-base text-slate-600">
+                        Conoce a los profesionales encargados de guiar, proteger y enriquecer el camino educativo de tus hijos. Docentes capacitados para atender requerimientos de inclusión especial.
+                    </p>
+                </div>
+
+                <!-- Grid de Tarjetas de Docentes y Directivos -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    
+                    <!-- Rectora Diana Isabel -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 flex flex-col justify-between hover:shadow-lg transition-all">
+                        <div>
+                            <div class="bg-sinaiBlue text-white h-48 flex items-center justify-center relative">
+                                <i class="fas fa-user-shield text-6xl opacity-30"></i>
+                                <span class="absolute bottom-4 left-4 bg-sinaiYellow text-sinaiBlue text-xs font-bold px-3 py-1 rounded-full uppercase">Fundadora / Rectora</span>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <h3 class="text-xl font-bold text-sinaiBlue">Diana Isabel González</h3>
+                                <p class="text-xs text-slate-400 font-semibold uppercase">Áreas: Dirección Institucional y Básica Primaria</p>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    <strong>Personalidad:</strong> Comprometida, orientada a la seguridad emocional y administrativa del estudiante. Cree que la tecnología e inclusión son el alma de la nueva educación.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0 border-t border-slate-50">
+                            <span class="text-xs font-bold text-slate-400">Edad: 45 años • 15+ años exp.</span>
+                        </div>
+                    </div>
+
+                    <!-- Terapeuta Yuliana Andrea Franco -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 flex flex-col justify-between hover:shadow-lg transition-all">
+                        <div>
+                            <div class="bg-sinaiPink text-white h-48 flex items-center justify-center relative">
+                                <i class="fas fa-stethoscope text-6xl opacity-30"></i>
+                                <span class="absolute bottom-4 left-4 bg-sinaiYellow text-sinaiBlue text-xs font-bold px-3 py-1 rounded-full uppercase">Docente y Terapeuta</span>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <h3 class="text-xl font-bold text-sinaiBlue">Yuliana Andrea Franco</h3>
+                                <p class="text-xs text-slate-400 font-semibold uppercase">Áreas: Estimulación Cognitiva y Terapia Ocupacional</p>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    <strong>Personalidad:</strong> Extremadamente paciente, didáctica y empática. Impulsa la publicación de guías de estimulación para la continuidad escolar en el hogar.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0 border-t border-slate-50">
+                            <span class="text-xs font-bold text-slate-400">Edad: 32 años • Especialista N.E.E.</span>
+                        </div>
+                    </div>
+
+                    <!-- Docente Jhon Gordillo -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 flex flex-col justify-between hover:shadow-lg transition-all">
+                        <div>
+                            <div class="bg-sinaiYellow text-sinaiBlue h-48 flex items-center justify-center relative">
+                                <i class="fas fa-language text-6xl opacity-30"></i>
+                                <span class="absolute bottom-4 left-4 bg-sinaiBlue text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Docente Primaria</span>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <h3 class="text-xl font-bold text-sinaiBlue">Jhon Gordillo</h3>
+                                <p class="text-xs text-slate-400 font-semibold uppercase">Áreas: Inglés y Lenguaje</p>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    <strong>Personalidad:</strong> Dinámico, innovador y enérgico. Valora la comunicación constante con los padres y lucha por superar barreras expresivas en el aula.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0 border-t border-slate-50">
+                            <span class="text-xs font-bold text-slate-400">Edad: 34 años • Bilingüe</span>
+                        </div>
+                    </div>
+
+                    <!-- Docente Manuela López -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 flex flex-col justify-between hover:shadow-lg transition-all">
+                        <div>
+                            <div class="bg-indigo-600 text-white h-48 flex items-center justify-center relative">
+                                <i class="fas fa-puzzle-piece text-6xl opacity-30"></i>
+                                <span class="absolute bottom-4 left-4 bg-sinaiYellow text-sinaiBlue text-xs font-bold px-3 py-1 rounded-full uppercase">Coordinación / Preescolar</span>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <h3 class="text-xl font-bold text-sinaiBlue">Manuela López</h3>
+                                <p class="text-xs text-slate-400 font-semibold uppercase">Áreas: Preescolar y Coordinación Pedagógica</p>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    <strong>Personalidad:</strong> Organizada, cariñosa y creativa. Encargada de coordinar los proyectos transversales y adaptar metodologías sensoriales de preescolar.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0 border-t border-slate-50">
+                            <span class="text-xs font-bold text-slate-400">Edad: 29 años • Coordinadora de Apoyos</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Cuadro Informativo de Apoyos y Convenios -->
+                <div class="mt-12 bg-blue-50 border border-blue-100 p-6 rounded-2xl sm:flex items-center justify-between">
+                    <div class="flex items-center space-x-4 mb-4 sm:mb-0">
+                        <span class="w-12 h-12 rounded-full bg-blue-100 text-sinaiBlue flex items-center justify-center shrink-0"><i class="fas fa-hand-holding-heart text-xl"></i></span>
+                        <div>
+                            <h4 class="font-bold text-sinaiBlue">¿Cómo Trabajamos en Inclusión?</h4>
+                            <p class="text-xs text-slate-600 max-w-xl">
+                                Contamos con un convenio exclusivo con <strong>ABA BLOOM</strong> para brindar servicios especializados en Terapia Ocupacional, de Lenguaje y Psicología dentro del entorno escolar del niño.
+                            </p>
+                        </div>
+                    </div>
+                    <a href="#contacto" class="text-xs font-bold bg-sinaiBlue text-white hover:bg-sinaiPink px-5 py-3 rounded-full shadow-sm text-center block sm:inline-block transition-colors shrink-0">Consultar Apoyo Terapéutico</a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: PROGRAMAS ACADÉMICOS Y GRADOS (Requerido en índice) -->
+        <section id="programas" class="py-16 bg-white searchable">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <span class="text-sinaiPink font-bold text-xs tracking-widest uppercase block">Oferta Educativa</span>
+                    <h2 class="text-3xl font-extrabold text-sinaiBlue sm:text-4xl">Grados y Niveles Formativos</h2>
+                    <p class="text-base text-slate-600">
+                        Nuestra propuesta pedagógica cubre la estimulación y desarrollo desde los primeros años hasta la consolidación de habilidades primarias.
+                    </p>
+                </div>
+
+                <!-- Grados y Niveles -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                    
+                    <!-- Preescolar -->
+                    <div class="bg-gradient-to-br from-slate-50 to-pink-50/20 p-8 rounded-2xl border border-slate-100 relative overflow-hidden group hover:shadow-lg transition-shadow">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-sinaiPink rounded-bl-full opacity-5 group-hover:opacity-10 transition-opacity"></div>
+                        <h3 class="text-2xl font-bold text-sinaiBlue mb-4 flex items-center">
+                            <span class="bg-pink-100 text-sinaiPink p-2 rounded-lg mr-3"><i class="fas fa-baby"></i></span>Nivel Preescolar
+                        </h3>
+                        <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+                            Diseñado para niños en edades tempranas (Párvulos, Prejardín, Jardín y Transición). Nos enfocamos en la motricidad fina y gruesa, estimulación cognitiva y el desarrollo del lenguaje básico. Ofrecemos adaptaciones completas para estudiantes con capacidades sensoriales diversas.
+                        </p>
+                        <div class="space-y-2 border-t border-slate-100 pt-4">
+                            <span class="block text-xs font-bold text-sinaiBlue uppercase tracking-wider mb-2">Docentes Asignadas:</span>
+                            <div class="flex items-center space-x-2 text-xs text-slate-600">
+                                <i class="fas fa-check text-sinaiPink"></i>
+                                <span>Nicolle Osorio (Especialista Preescolar)</span>
+                            </div>
+                            <div class="flex items-center space-x-2 text-xs text-slate-600">
+                                <i class="fas fa-check text-sinaiPink"></i>
+                                <span>Manuela López (Proyectos Pedagógicos)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Básica Primaria -->
+                    <div class="bg-gradient-to-br from-slate-50 to-amber-50/20 p-8 rounded-2xl border border-slate-100 relative overflow-hidden group hover:shadow-lg transition-shadow">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-sinaiYellow rounded-bl-full opacity-5 group-hover:opacity-10 transition-opacity"></div>
+                        <h3 class="text-2xl font-bold text-sinaiBlue mb-4 flex items-center">
+                            <span class="bg-amber-100 text-sinaiYellow p-2 rounded-lg mr-3"><i class="fas fa-graduation-cap"></i></span>Básica Primaria
+                        </h3>
+                        <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+                            Cubre los grados de Primero a Quinto de primaria. Promovemos el aprendizaje significativo a través de proyectos transversales enfocados en el bilingüismo, la lógica matemática, la lectoescritura reflexiva y la responsabilidad social.
+                        </p>
+                        <div class="space-y-2 border-t border-slate-100 pt-4">
+                            <span class="block text-xs font-bold text-sinaiBlue uppercase tracking-wider mb-2">Docentes Asignados:</span>
+                            <div class="flex items-center space-x-2 text-xs text-slate-600">
+                                <i class="fas fa-check text-sinaiYellow"></i>
+                                <span>Jhon Gordillo (Inglés y Lenguaje)</span>
+                            </div>
+                            <div class="flex items-center space-x-2 text-xs text-slate-600">
+                                <i class="fas fa-check text-sinaiYellow"></i>
+                                <span>Diana Isabel González (Matemáticas e Inclusión)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- DESCARGA DE RECURSOS EDUCATIVOS (Solución para el 64% de pérdida de papel de las encuestas) -->
+                <div class="mt-16 bg-sinaiBlue text-white p-8 rounded-3xl shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-bl-full"></div>
+                    <div class="relative z-10 lg:grid lg:grid-cols-12 lg:gap-8 items-center">
+                        <div class="lg:col-span-8 space-y-4">
+                            <span class="bg-sinaiYellow text-sinaiBlue text-xs font-bold px-3 py-1 rounded-full uppercase">Repositorio Educativo Digital</span>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold">Descarga de Circulares y Guías Terapéuticas</h3>
+                            <p class="text-sm text-blue-100 max-w-2xl">
+                                ¿Cansado de que las circulares físicas de papel se traspapelen? Descarga aquí de forma instantánea y segura las autorizaciones institucionales y el material educativo para continuar el desarrollo cognitivo en el hogar.
+                            </p>
+                        </div>
+                        <div class="mt-6 lg:mt-0 lg:col-span-4 flex flex-col sm:flex-row lg:flex-col space-y-3 sm:space-y-0 lg:space-y-3 sm:space-x-3 lg:space-x-0 justify-end">
+                            <button onclick="alert('Descargando Guía de Estimulación Cognitiva (PDF)...')" class="bg-sinaiYellow hover:bg-white text-sinaiBlue hover:text-sinaiBlue font-bold py-3 px-6 rounded-xl shadow-md transition-all text-xs flex items-center justify-center">
+                                <i class="fas fa-download mr-2"></i>Guía Estimulación Cognitiva (PDF)
+                            </button>
+                            <button onclick="alert('Descargando Póliza de Seguro Escolar 2026 (PDF)...')" class="bg-white/10 hover:bg-white hover:text-sinaiBlue border border-white/20 text-white font-bold py-3 px-6 rounded-xl transition-all text-xs flex items-center justify-center">
+                                <i class="fas fa-file-pdf mr-2"></i>Póliza de Seguro 2026 (PDF)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: NOTICIAS, EVENTOS Y MUESTRAS DE ACTIVIDADES (Requerido en índice) -->
+        <section id="noticias" class="py-16 bg-slate-50 border-t border-slate-100 searchable">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                    <div class="space-y-2">
+                        <span class="text-sinaiPink font-bold text-xs tracking-widest uppercase block">La vida en el aula</span>
+                        <h2 class="text-3xl font-extrabold text-sinaiBlue">Noticias, Actividades y Cronograma</h2>
+                        <p class="text-sm text-slate-600">Mantente al día con los eventos más importantes y las muestras de nuestras actividades pedagógicas.</p>
+                    </div>
+                    <span class="mt-4 md:mt-0 text-xs font-bold text-slate-400">Año Escolar 2026</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    
+                    <!-- Bloque de Muestras de Actividades (60% ancho) -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <h3 class="text-lg font-bold text-sinaiBlue flex items-center"><i class="fas fa-images mr-2 text-sinaiPink"></i>Muestra de Actividades Cotidianas</h3>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            
+                            <!-- Actividad 1: Club Acuático -->
+                            <div class="bg-white rounded-xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                                <div class="bg-blue-100 h-40 flex items-center justify-center relative">
+                                    <i class="fas fa-swimmer text-4xl text-sinaiBlue"></i>
+                                    <span class="absolute top-3 left-3 bg-sinaiYellow text-sinaiBlue text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Deportes e Inclusión</span>
+                                </div>
+                                <div class="p-4 space-y-2">
+                                    <h4 class="font-bold text-sm text-sinaiBlue">Sesiones del Club Acuático</h4>
+                                    <p class="text-xs text-slate-500">Estimulación motriz a través del agua los días miércoles del mes de agosto (5, 12, 19 y 26). Actividad altamente valorada por su impacto terapéutico en niños con autismo y parálisis motriz leve.</p>
+                                </div>
+                            </div>
+
+                            <!-- Actividad 2: Izada de Bandera Batalla de Boyacá -->
+                            <div class="bg-white rounded-xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                                <div class="bg-amber-100 h-40 flex items-center justify-center relative">
+                                    <i class="fas fa-flag text-4xl text-sinaiYellow"></i>
+                                    <span class="absolute top-3 left-3 bg-sinaiPink text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Cultura</span>
+                                </div>
+                                <div class="p-4 space-y-2">
+                                    <h4 class="font-bold text-sm text-sinaiBlue">Izada de Bandera - Batalla de Boyacá</h4>
+                                    <p class="text-xs text-slate-500">Celebrada con gran orgullo patrio el día miércoles 6 de agosto. Los estudiantes asistieron con uniforme diario completo y realizaron bellos bailes tradicionales, promoviendo la expresión corporal.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Bloque de Cronograma (40% ancho) (Diseño similar al físico de las imágenes del drive) -->
+                    <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                                <h3 class="text-lg font-bold text-sinaiBlue flex items-center"><i class="far fa-calendar-check mr-2 text-sinaiYellow"></i>Calendario Escolar</h3>
+                                <span class="text-xs font-semibold text-sinaiPink bg-pink-50 px-2 py-0.5 rounded-full">Agosto</span>
+                            </div>
+
+                            <div class="space-y-3">
+                                
+                                <!-- Evento 1 -->
+                                <div class="flex items-start space-x-3 p-2 hover:bg-slate-50 rounded-lg transition-colors">
+                                    <div class="bg-blue-50 text-sinaiBlue font-bold text-center w-12 py-1.5 rounded-lg border border-blue-100 flex-shrink-0">
+                                        <span class="block text-xs uppercase leading-none">Mié</span>
+                                        <span class="text-lg leading-tight">5</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-bold text-slate-700">Club Acuático - Sesión 1</h4>
+                                        <p class="text-xs text-slate-500">Piscina pedagógica adaptada para motricidad gruesa.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Evento 2 -->
+                                <div class="flex items-start space-x-3 p-2 hover:bg-slate-50 rounded-lg transition-colors">
+                                    <div class="bg-pink-50 text-sinaiPink font-bold text-center w-12 py-1.5 rounded-lg border border-pink-100 flex-shrink-0">
+                                        <span class="block text-xs uppercase leading-none">Mié</span>
+                                        <span class="text-lg leading-tight">6</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-bold text-slate-700">Izada de Bandera: Batalla de Boyacá</h4>
+                                        <p class="text-xs text-slate-500">Asistencia con Uniforme Diario. Evento institucional obligatorio.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Evento 3 -->
+                                <div class="flex items-start space-x-3 p-2 hover:bg-slate-50 rounded-lg transition-colors">
+                                    <div class="bg-blue-50 text-sinaiBlue font-bold text-center w-12 py-1.5 rounded-lg border border-blue-100 flex-shrink-0">
+                                        <span class="block text-xs uppercase leading-none">Mié</span>
+                                        <span class="text-lg leading-tight">12</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-bold text-slate-700">Club Acuático - Sesión 2</h4>
+                                        <p class="text-xs text-slate-500">Acompañamiento por terapeutas en estimulación.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Evento 4 -->
+                                <div class="flex items-start space-x-3 p-2 hover:bg-slate-50 rounded-lg transition-colors">
+                                    <div class="bg-blue-50 text-sinaiBlue font-bold text-center w-12 py-1.5 rounded-lg border border-blue-100 flex-shrink-0">
+                                        <span class="block text-xs uppercase leading-none">Mié</span>
+                                        <span class="text-lg leading-tight">19</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-bold text-slate-700">Club Acuático - Sesión 3</h4>
+                                        <p class="text-xs text-slate-500">Seguimiento individual de motricidad.</p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="pt-4 mt-4 border-t border-slate-100 text-center">
+                            <span class="text-xs text-slate-400 italic">"¡Contamos con tu puntualidad y compromiso!"</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN 6: FORMULARIOS Y CONTACTO (Requerido en índice con PQRS) -->
+        <section id="contacto" class="py-16 bg-white searchable">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="lg:grid lg:grid-cols-12 lg:gap-12">
+                    
+                    <!-- Información Directa de Contacto (33% ancho) -->
+                    <div class="lg:col-span-4 space-y-8">
+                        <div>
+                            <span class="text-sinaiPink font-bold text-xs tracking-widest uppercase block">Atención Directa</span>
+                            <h2 class="text-3xl font-extrabold text-sinaiBlue mt-2">Canales de Contacto</h2>
+                            <p class="text-sm text-slate-600 mt-2">¿Tienes alguna duda o solicitud? Comunícate directamente con la administración de SINAI.</p>
+                        </div>
+
+                        <div class="space-y-4">
+                            
+                            <div class="flex items-start space-x-3">
+                                <span class="bg-blue-50 text-sinaiBlue p-3 rounded-lg"><i class="fas fa-map-marker-alt"></i></span>
+                                <div>
+                                    <h4 class="font-bold text-sm text-sinaiBlue">Ubicación Física</h4>
+                                    <p class="text-xs text-slate-600">Calle 3 # 10-13, Popayán, Cauca, Colombia</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-3">
+                                <span class="bg-pink-50 text-sinaiPink p-3 rounded-lg"><i class="fas fa-phone-alt"></i></span>
+                                <div>
+                                    <h4 class="font-bold text-sm text-sinaiBlue">Número de Teléfono</h4>
+                                    <p class="text-xs text-slate-600">(+57) 313 712 1615</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-3">
+                                <span class="bg-amber-50 text-sinaiYellow p-3 rounded-lg"><i class="fas fa-file-signature"></i></span>
+                                <div>
+                                    <h4 class="font-bold text-sm text-sinaiBlue">Resolución Legal</h4>
+                                    <p class="text-xs text-slate-600">Resolución SEM 1900-261</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Panel de Horarios de Atención -->
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                            <h4 class="font-bold text-sm text-sinaiBlue mb-3"><i class="far fa-clock mr-2 text-sinaiPink"></i>Horario Escolar</h4>
+                            <div class="space-y-2 text-xs text-slate-600">
+                                <div class="flex justify-between">
+                                    <span>Lunes a Viernes:</span>
+                                    <span class="font-semibold text-sinaiBlue">7:00 AM — 1:00 PM</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Atención Directiva:</span>
+                                    <span class="font-semibold text-sinaiBlue">Lunes a Miér. 8:00 — 11:00 AM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formularios Interactivos de Contacto y PQRS (66% ancho) (Requerido en índice) -->
+                    <div class="mt-12 lg:mt-0 lg:col-span-8 bg-slate-50 p-6 sm:p-10 rounded-3xl border border-slate-100 shadow-sm">
+                        
+                        <!-- Toggle de Formularios -->
+                        <div class="flex space-x-4 mb-8 border-b border-slate-200 pb-4">
+                            <button id="btnTabContacto" onclick="switchForm('contacto')" class="text-sm font-bold pb-2 border-b-2 border-sinaiBlue text-sinaiBlue focus:outline-none transition-all">Formulario de Contacto</button>
+                            <button id="btnTabPQRS" onclick="switchForm('pqrs')" class="text-sm font-semibold pb-2 border-b-2 border-transparent text-slate-400 hover:text-sinaiBlue focus:outline-none transition-all">Buzón de PQRS (Ley 1712)</button>
+                        </div>
+
+                        <!-- Formulario 1: Contacto General -->
+                        <form id="formContacto" onsubmit="submitForm(event, 'contacto')" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Nombre Completo</label>
+                                    <input type="text" required class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-sinaiBlue outline-none transition-all" placeholder="Escribe tu nombre">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Correo Electrónico</label>
+                                    <input type="email" required class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-sinaiBlue outline-none transition-all" placeholder="correo@ejemplo.com">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Teléfono de Contacto</label>
+                                    <input type="tel" required class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-sinaiBlue outline-none transition-all" placeholder="Ej: 312 345 6789">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Relación con la Institución</label>
+                                    <select required class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-sinaiBlue outline-none transition-all">
+                                        <option value="">Selecciona una opción</option>
+                                        <option value="Padre de Familia">Padre / Madre de Familia</option>
+                                        <option value="Docente">Docente / Profesional</option>
+                                        <option value="Estudiante">Estudiante / Alumno</option>
+                                        <option value="Visitante">Interesado / Visitante</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Mensaje o Consulta</label>
+                                <textarea required rows="4" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-sinaiBlue outline-none transition-all" placeholder="Escribe aquí detalladamente tu consulta..."></button></div>
+                            <button type="submit" class="w-full bg-sinaiBlue hover:bg-sinaiPink text-white font-bold py-3.5 rounded-xl shadow-lg transition-all flex items-center justify-center">
+                                <i class="fas fa-paper-plane mr-2"></i>Enviar Mensaje
+                            </button>
+                        </form>
+
+                        <!-- Formulario 2: PQRS (Invisibilizado por defecto, se activa por JS) -->
+                        <form id="formPQRS" onsubmit="submitForm(event, 'pqrs')" class="hidden space-y-5">
+                            <div class="p-4 bg-amber-50 border border-amber-100 rounded-xl text-xs text-amber-800">
+                                <i class="fas fa-info-circle mr-2 text-sinaiYellow"></i>Este buzón virtual garantiza el cumplimiento de la <strong>Ley 1712 de 2014 de Transparencia y Acceso a la Información Pública Nacional</strong> en Colombia.
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Tipo de Solicitud</label>
+                                    <select required class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-sinaiBlue outline-none transition-all">
+                                        <option value="">Selecciona el tipo</option>
+                                        <option value="Petición">Petición</option>
+                                        <option value="Queja">Queja</option>
+                                        <option value="Reclamo">Reclamo</option>
+                                        <option value="Sugerencia">Sugerencia</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Identificación del Solicitante</label>
+                                    <input type="text" required class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-sinaiBlue outline-none transition-all" placeholder="C.C. o T.I.">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Nombre Completo</label>
+                                    <input type="text" required class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-sinaiBlue outline-none transition-all" placeholder="Tu nombre">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Medio de Respuesta Preferido</label>
+                                    <select required class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-sinaiBlue outline-none transition-all">
+                                        <option value="Correo">Correo Electrónico</option>
+                                        <option value="Llamada">Llamada Telefónica</option>
+                                        <option value="Físico">Físico en Instalaciones</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Descripción de los hechos o sugerencia</label>
+                                <textarea required rows="4" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-sinaiBlue outline-none transition-all" placeholder="Redacta de manera clara los detalles de tu requerimiento institucional..."></button></div>
+                            <div class="flex items-center">
+                                <input type="checkbox" required id="habeasData" class="h-4 w-4 text-sinaiBlue focus:ring-sinaiBlue border-slate-300 rounded">
+                                <label for="habeasData" class="ml-2 text-xs text-slate-500">Acepto la política de protección de datos (Ley 1581 de 2012 Habeas Data).</label>
+                            </div>
+                            <button type="submit" class="w-full bg-sinaiPink hover:bg-sinaiBlue text-white font-bold py-3.5 rounded-xl shadow-lg transition-all flex items-center justify-center">
+                                <i class="fas fa-file-invoice mr-2"></i>Radicar Solicitud Oficial
+                            </button>
+                        </form>
+
+                        <!-- Mensaje de Éxito al Enviar Formulario -->
+                        <div id="msgExito" class="hidden p-6 bg-green-50 border border-green-200 rounded-2xl text-center space-y-3">
+                            <span class="w-12 h-12 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto text-xl"><i class="fas fa-check-circle"></i></span>
+                            <h4 class="font-bold text-green-800">¡Registro Completado con Éxito!</h4>
+                            <p class="text-xs text-green-700">Tu información ha sido enviada al sistema central de SINAI. Te responderemos en un plazo máximo de 24 horas hábiles.</p>
+                            <button onclick="resetForms()" class="text-xs font-bold text-sinaiBlue hover:underline mt-2 focus:outline-none">Enviar otro mensaje</button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PAGINA O FOOTER (Saturado de información legal y social requerida para vaciar la cabecera) -->
+    <footer class="bg-sinaiDark text-white pt-16 pb-8 border-t-4 border-sinaiYellow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-700">
+                
+                <!-- Columna 1: Identidad Legal -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-sinaiYellow text-lg font-extrabold">SINAI</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Unidad de Apoyo Pedagógico de Educación Especial dedicada a la estimulación cognitiva, motriz e inclusión escolar en niveles de Preescolar y Básica Primaria.
+                    </p>
+                    <div class="pt-2 text-xs text-slate-400 space-y-1">
+                        <span class="block"><strong>Ubicación:</strong> Calle 3 # 10-13, Popayán</span>
+                        <span class="block"><strong>Resolución:</strong> Sem 1900-261</span>
+                        <span class="block"><strong>Carácter:</strong> Privado</span>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Mapa del Sitio / Enlaces Rápidos -->
+                <div class="space-y-4">
+                    <h4 class="text-sm font-bold tracking-widest text-sinaiYellow uppercase">Accesos Rápidos</h4>
+                    <ul class="text-xs text-slate-400 space-y-2.5">
+                        <li><a href="#inicio" class="hover:text-sinaiYellow transition-colors flex items-center"><i class="fas fa-chevron-right mr-1.5 text-[10px]"></i>Página de Inicio</a></li>
+                        <li><a href="#institucional" class="hover:text-sinaiYellow transition-colors flex items-center"><i class="fas fa-chevron-right mr-1.5 text-[10px]"></i>Quiénes Somos y Misión</a></li>
+                        <li><a href="#docentes" class="hover:text-sinaiYellow transition-colors flex items-center"><i class="fas fa-chevron-right mr-1.5 text-[10px]"></i>Nuestros Docentes</a></li>
+                        <li><a href="#programas" class="hover:text-sinaiYellow transition-colors flex items-center"><i class="fas fa-chevron-right mr-1.5 text-[10px]"></i>Programas y Guías</a></li>
+                        <li><a href="#noticias" class="hover:text-sinaiYellow transition-colors flex items-center"><i class="fas fa-chevron-right mr-1.5 text-[10px]"></i>Cronograma de Actividades</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Información Legal Importante -->
+                <div class="space-y-4">
+                    <h4 class="text-sm font-bold tracking-widest text-sinaiYellow uppercase">Normatividad Legal</h4>
+                    <ul class="text-xs text-slate-400 space-y-2.5">
+                        <li><i class="fas fa-gavel mr-1.5"></i>Ley 1341 de 2009 (TIC)</li>
+                        <li><i class="fas fa-gavel mr-1.5"></i>Ley 1581 de 2012 (Habeas Data)</li>
+                        <li><i class="fas fa-gavel mr-1.5"></i>Ley 1712 de 2014 (Transparencia)</li>
+                        <li><i class="fas fa-gavel mr-1.5"></i>Ley 1978 de 2019 (Modernización)</li>
+                        <li><i class="fas fa-gavel mr-1.5"></i>Decreto 1078 de 2015 (Gobierno Digital)</li>
+                    </ul>
+                </div>
+
+                <!-- Columna 4: Redes Sociales e Interacción -->
+                <div class="space-y-4">
+                    <h4 class="text-sm font-bold tracking-widest text-sinaiYellow uppercase font-semibold">Síguenos en Redes</h4>
+                    <p class="text-xs text-slate-400">Síguenos en nuestros canales para ver muestras de las actividades cotidianas.</p>
+                    <div class="flex space-x-3.5">
+                        <a href="#" onclick="alert('Conectando con Facebook de SINAI...')" class="w-9 h-9 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center hover:bg-sinaiBlue hover:text-white transition-all"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" onclick="alert('Conectando con Instagram de SINAI...')" class="w-9 h-9 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center hover:bg-sinaiPink hover:text-white transition-all"><i class="fab fa-instagram"></i></a>
+                        <a href="#" onclick="alert('Conectando con YouTube de SINAI...')" class="w-9 h-9 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center hover:bg-red-600 hover:text-white transition-all"><i class="fab fa-youtube"></i></a>
+                        <a href="https://wa.me/573137121615" target="_blank" class="w-9 h-9 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center hover:bg-green-600 hover:text-white transition-all"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                    <div class="pt-2">
+                        <button onclick="alert('Iniciando el Chat de Soporte de Sistemas...')" class="bg-slate-800 hover:bg-sinaiYellow hover:text-sinaiDark text-xs font-bold py-2 px-4 rounded-lg w-full transition-all text-center flex items-center justify-center space-x-2">
+                            <i class="fas fa-headset"></i><span>Soporte de Sistemas</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
+                <p>© 2026 Unidad de Apoyo Pedagógico SINAI. Todos los derechos reservados.</p>
+                <p class="mt-2 sm:mt-0">Desarrollado en el marco del proyecto de Transformación Digital por <strong>Karol Dahiana Cobo</strong> y <strong>Lizeth Cobo Talaga</strong>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE VIDEO INSTITUCIONAL (Requerido en índice) -->
+    <div id="videoModal" class="hidden fixed inset-0 z-50 overflow-hidden bg-slate-900/80 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl overflow-hidden shadow-2xl max-w-2xl w-full border border-slate-100 transform scale-95 transition-all">
+            <div class="p-6 pb-4 border-b border-slate-100 flex items-center justify-between bg-sinaiBlue text-white">
+                <h3 class="font-bold text-base flex items-center"><i class="fas fa-video mr-2 text-sinaiYellow"></i>Video Institucional SINAI</h3>
+                <button onclick="closeVideoModal()" class="text-white hover:text-sinaiYellow transition-colors focus:outline-none"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            
+            <!-- Contenedor de Video Alternativo (Simulador de Video de Tesis) -->
+            <div class="bg-slate-950 aspect-video flex flex-col items-center justify-center text-white p-8 text-center relative">
+                <!-- Íconos decorativos que simulan un reproductor -->
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="w-20 h-20 bg-sinaiYellow text-sinaiBlue rounded-full flex items-center justify-center shadow-lg cursor-pointer hover:scale-110 transition-transform"><i class="fas fa-play text-2xl ml-1"></i></span>
+                </div>
+                <!-- Barra de reproducción simulada -->
+                <div class="absolute bottom-4 left-4 right-4 bg-white/20 h-1.5 rounded-full overflow-hidden">
+                    <div class="bg-sinaiPink h-full w-1/3"></div>
+                </div>
+                <span class="absolute bottom-2.5 right-6 text-[10px] text-slate-400 font-semibold">01:45 / 05:00</span>
+                <span class="absolute bottom-2.5 left-6 text-[10px] text-slate-400 font-semibold">Video Explicativo - Transformación Digital</span>
+            </div>
+
+            <div class="p-6 bg-slate-50 space-y-2">
+                <p class="text-xs text-slate-600 font-semibold">Este video ilustra el trabajo inclusivo realizado con niños con capacidades sensoriales especiales en SINAI.</p>
+                <div class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-200">
+                    <span>Duración: 5 minutos</span>
+                    <span>Tutor de Tesis: Karol Cobo & Lizeth Cobo</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT DE INTERACTIVIDAD (Requerido en índice) -->
+    <script>
+        // Control del botón de Scroll Top
+        window.onscroll = function() {
+            var btn = document.getElementById("btnScrollTop");
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.classList.remove("opacity-0", "invisible");
+                btn.classList.add("opacity-100", "visible");
+            } else {
+                btn.classList.remove("opacity-100", "visible");
+                btn.classList.add("opacity-0", "invisible");
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Menú Móvil
+        function toggleMobileMenu() {
+            var menu = document.getElementById("mobileMenu");
+            menu.classList.toggle("hidden");
+        }
+
+        // Buscador Móvil Toggle
+        function toggleMobileSearch() {
+            var container = document.getElementById("mobileSearchContainer");
+            container.classList.toggle("hidden");
+        }
+
+        // Modal de Video
+        function openVideoModal() {
+            document.getElementById("videoModal").classList.remove("hidden");
+        }
+        function closeVideoModal() {
+            document.getElementById("videoModal").classList.add("hidden");
+        }
+
+        // Selector de Formularios (Contacto vs PQRS)
+        function switchForm(formType) {
+            var btnContacto = document.getElementById("btnTabContacto");
+            var btnPQRS = document.getElementById("btnTabPQRS");
+            var formContacto = document.getElementById("formContacto");
+            var formPQRS = document.getElementById("formPQRS");
+            var msgExito = document.getElementById("msgExito");
+
+            msgExito.classList.add("hidden");
+
+            if (formType === 'contacto') {
+                btnContacto.classList.add("border-sinaiBlue", "text-sinaiBlue");
+                btnContacto.classList.remove("border-transparent", "text-slate-400");
+                btnPQRS.classList.add("border-transparent", "text-slate-400");
+                btnPQRS.classList.remove("border-sinaiBlue", "text-sinaiBlue");
+                
+                formContacto.classList.remove("hidden");
+                formPQRS.classList.add("hidden");
+            } else {
+                btnPQRS.classList.add("border-sinaiBlue", "text-sinaiBlue");
+                btnPQRS.classList.remove("border-transparent", "text-slate-400");
+                btnContacto.classList.add("border-transparent", "text-slate-400");
+                btnContacto.classList.remove("border-sinaiBlue", "text-sinaiBlue");
+                
+                formPQRS.classList.remove("hidden");
+                formContacto.classList.add("hidden");
+            }
+        }
+
+        // Envío de Formularios
+        function submitForm(event, formType) {
+            event.preventDefault();
+            document.getElementById("formContacto").classList.add("hidden");
+            document.getElementById("formPQRS").classList.add("hidden");
+            document.getElementById("msgExito").classList.remove("hidden");
+        }
+
+        function resetForms() {
+            document.getElementById("msgExito").classList.add("hidden");
+            document.getElementById("formContacto").reset();
+            document.getElementById("formPQRS").reset();
+            document.getElementById("formContacto").classList.remove("hidden");
+            switchForm('contacto');
+        }
+
+        // Buscador Simple y Discreto (Filtrado interactivo en página)
+        function searchContent() {
+            var query = document.getElementById("searchInput").value.toLowerCase();
+            filterSections(query);
+        }
+
+        function searchContentMobile() {
+            var query = document.getElementById("mobileSearchInput").value.toLowerCase();
+            filterSections(query);
+        }
+
+        function filterSections(query) {
+            var sections = document.querySelectorAll(".searchable");
+            
+            if (query === "") {
+                sections.forEach(s => s.classList.remove("opacity-30", "scale-95"));
+                return;
+            }
+
+            sections.forEach(s => {
+                var text = s.textContent.toLowerCase();
+                if (text.includes(query)) {
+                    s.classList.remove("opacity-30", "scale-95");
+                } else {
+                    s.classList.add("opacity-30", "scale-95");
+                }
+            });
+        }
+    </script>
+</body>
+</html>
